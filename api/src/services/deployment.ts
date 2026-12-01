@@ -26,7 +26,7 @@ import { ItemsService } from './items.js';
 
 const env = useEnv();
 const SYNC_THRESHOLD_MS = 60 * 60 * 1000; // 1 hour
-const DEPLOYMENT_CACHE_TTL = env.CACHE_DEPLOYMENT_TTL || 5000; // `0` falls back to 5s
+const DEPLOYMENT_CACHE_TTL = env.CACHE_DEPLOYMENT_TTL ?? 5000;
 
 export class DeploymentService extends ItemsService<DeploymentConfig> {
 	constructor(options: AbstractServiceOptions) {
